@@ -1,0 +1,19 @@
+/* index.css ya App.css */
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap');
+
+/* Pricing card styles */
+.card-content-wrap-free-card {
+  flex-direction: column;
+  align-items: flex-start;
+  width: 100%;
+  padding: 21px 0 20px;
+  padding-top: 10px;
+  transition: transform .3s;
+  display: flex;
+  position: relative;
+  overflow: hidden;
+  border-top-left-radius: 20px;
+  border-top-right-radius: 20px;
+}
+
+@import "tailwindcss";

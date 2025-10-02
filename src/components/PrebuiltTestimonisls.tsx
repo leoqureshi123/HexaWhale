@@ -1,0 +1,334 @@
+// Enable client-side rendering for this component
+"use client"
+
+// Import React types and hooks
+import type React from "react"
+
+// Define the main component as a functional React component
+const PrebiultOptimizeTestomonisl: React.FC = () => {
+    // Array containing data for all testimonial cards
+    const testimonialCards = [
+        // Card 2 - Running testimonial data
+        {
+            id: 2, // Unique identifier for the card
+            width: "1170px", // Width of the card
+            height: "895px", // Height of the card
+            bgColor: "#B8E1F0", // Light blue background color
+            overlayColor: "", // Color for the metric overlay
+            overlayHeight: "", // Height class for the overlay
+            overlayWidth: "w-[520px]", // Width class for the overlay (half width)
+            image: "https://cdn.prod.website-files.com/61bcbae3ae2e8ee49aa790b0/67ebf4ea45f9fc6f35ca202d_Original%20Grain.webp", // Testimonial image URL
+            imageStyle: "-top-10 left-0 w-[520px] h-[935px]", // Positioning and sizing for the image
+            logo: "https://cdn.prod.website-files.com/61bcbae3ae2e8ee49aa790b0/67efd5cb269ed425ec5a5879_original%20grain.svg", // Company logo URL
+            logoPosition: "top-30 right-98", // Positioning for the company logo
+            logoHeight: "h-5", // Height class for the logo
+            logoAlt: "LSKD", // Alt text for accessibility
+            metric: "", // Key performance metric
+            metricStyle: " ", // Additional styling for the metric (currently empty)
+            metricDesc: "", // Description of the metric
+            contentStyle: "top-60 left-139 w-[600px]", // Positioning for the content section
+            quote: `There are two things I use every day to profitably grow my ecom business — Triple Whale's LTV and Product Journey analyses.
+
+
+Getting repeat purchases is the key to profitability, and these tools let you not only view how much each customer is worth to you, but also which product pairings make up the most common product journey. All so you can adjust your marketing accordingly and make more money.  `,
+            quoteFontSize: "1.91rem", // Font size for the quote text
+            quoteFontWeight: 710, // Font weight for the quote text
+            quoteLineHeight: "2.5rem", // Line height for the quote text
+            quoteMarginTop: "-mt-12", // Top margin for the quote
+            quoteMarginBottom: "mb-6", // Bottom margin for the quote
+            quoteMarginLeft: "ml-4", // Left margin for the quote
+            name: "Nate Lagos", // Person's name
+            nameFontSize: "1.400rem", // Font size for the name
+            nameFontWeight: 650, // Font weight for the name
+            nameLineHeight: "1.4rem", // Line height for the name
+            nameMarginTop: "mt-4", // Top margin for the name
+            nameMarginBottom: "mb-4", // Bottom margin for the name
+            nameMarginLeft: "ml-4", // Left margin for the name
+            title: "CMO, Original Grain", // Person's title
+            titleFontSize: ".850rem", // Font size for the title
+            titleFontWeight: 350, // Font weight for the title
+            titleLineHeight: "1.7rem", // Line height for the title
+            titleMarginTop: "-mt-2", // Top margin for the title (negative value)
+            titleMarginBottom: "mb-2", // Bottom margin for the title
+            titleMarginLeft: "ml-4", // Left margin for the title
+            linkFontSize: "", // Font size for the link
+            linkFontWeight: "", // Font weight for the link
+            linkLineHeight: "", // Line height for the link
+            linkLabel: "", // Label for the link
+            linkMarginTop: "", // Top margin for the link
+            linkMarginBottom: "", // Bottom margin for the link
+            linkMarginLeft: "" // Left margin for the link
+
+        }
+    ]
+
+    // Get the currently active testimonial card data
+    const currentTestimonial = testimonialCards[0];
+
+    // Render the component UI
+    return (
+        // Main container with flex layout, centering, and relative positioning
+        <div className="min-h-screen flex flex-col items-center justify-center mt-18 p-8 gap-8 relative">
+            {/* Mobile view - stacked layout */}
+            <div className="md:hidden w-full max-w-2xl">
+                {/* Container with transition effects for card switching */}
+                <div
+                    className={`transition-all duration-300 ease-in-out opacity-100 scale-100`}
+                >
+                    {/* Main card container with rounded corners and flex layout */}
+                    <div
+                        className="rounded-3xl flex flex-col items-center justify-center relative overflow-hidden transition-all duration-300"
+                        style={{
+                            backgroundColor: currentTestimonial.bgColor, // Card background color
+                            width: "100%", // Full width
+                            transform: "translate3d(0px, 0px, 0px) scale3d(1, 1, 1) rotateX(0deg) rotateY(0deg) rotateZ(0deg) skew(0deg)",
+                            transformStyle: "preserve-3d",
+                        }}
+                    >
+                        {/* Image - top of card on mobile */}
+                        <div className="w-full z-10">
+                            <img
+                                // Testimonial image source from current card data
+                                src={currentTestimonial.image || "/placeholder.svg"}
+                                // Alt text for accessibility
+                                alt="Testimonial"
+                                // Full width image with auto height and cover object fit
+                                className="w-full h-auto object-cover"
+                                style={{ fontFamily: "Inter" }}
+                            />
+                        </div>
+
+                        {/* Overlay - right after image on mobile (content centered in middle) */}
+                        <div
+                            // Full width overlay with height from current card data
+                            className={`w-full ${currentTestimonial.overlayHeight} flex flex-col items-center justify-center`}
+                            // Background color from current card data
+                            style={{ backgroundColor: currentTestimonial.overlayColor }}
+                        >
+                            {/* Metric value display */}
+                            <div
+                                className="text-black font-inter flex-none"
+                                style={{
+                                    color: "#000",
+                                    fontFamily: "Inter, sans-serif",
+                                    fontSize: "2.625rem",
+                                    fontWeight: 700,
+                                    lineHeight: "2.375rem"
+                                }}
+                            >
+                                {currentTestimonial.metric}
+                            </div>
+                            {/* Metric description */}
+                            <p
+                                className="text-center italic"
+                                // Hidden from screen readers as this is decorative
+                                aria-hidden="true"
+                                style={{
+                                    color: "#000", // Text color
+                                    marginBottom: 0, // No bottom margin
+                                    fontFamily: "Inter, sans-serif", // Font family
+                                    fontSize: "1.1125rem", // Font size
+                                    fontWeight: 400, // Font weight
+                                    lineHeight: "1.3", // Line height
+                                }}
+                            >
+                                {currentTestimonial.metricDesc}
+                            </p>
+
+                        </div>
+
+                        {/* Logo - below overlay on mobile */}
+                        <div className="w-full flex justify-center mt-4 z-40">
+                            <img
+                                // Company logo source from current card data
+                                src={currentTestimonial.logo || "/placeholder.svg"}
+                                // Alt text from current card data for accessibility
+                                alt={currentTestimonial.logoAlt}
+                                // Auto width with height from current card data
+                                className={`w-auto ${currentTestimonial.logoHeight}`}
+                                style={{ fontFamily: "Inter" }}
+                            />
+                        </div>
+
+                        {/* Content - below logo on mobile (centered) */}
+                        <div className="w-full p-6 z-40 flex flex-col items-center text-center">
+                            {/* Testimonial quote */}
+                            <p
+                                className={`text-black mb-4 whitespace-pre-line`}
+                                style={{
+                                    fontFamily: "Inter, sans-serif", // Font family
+                                    fontSize: currentTestimonial.quoteFontSize || "1.600rem", // Font size from card data or default
+                                    fontWeight: currentTestimonial.quoteFontWeight || 800, // Font weight from card data or default
+                                    lineHeight: currentTestimonial.quoteLineHeight || "2.4rem", // Line height from card data or default
+                                }}
+                            >
+                                {currentTestimonial.quote}
+                            </p>
+
+                            {/* Person's name */}
+                            <p
+                                className={`text-black ${currentTestimonial.nameMarginTop || ''} ${currentTestimonial.nameMarginBottom || ''} ${currentTestimonial.nameMarginLeft || ''}`}
+                                style={{
+                                    fontFamily: "Inter, sans-serif", // Font family
+                                    fontSize: currentTestimonial.nameFontSize || "1.400rem", // Font size from card data or default
+                                    fontWeight: currentTestimonial.nameFontWeight || 650, // Font weight from card data or default
+                                    lineHeight: currentTestimonial.nameLineHeight || "1.4rem", // Line height from card data or default
+                                }}
+                            >
+                                {currentTestimonial.name}
+                            </p>
+
+                            {/* Person's title */}
+                            <p
+                                className={`text-gray-600 ${currentTestimonial.titleMarginTop || ''} ${currentTestimonial.titleMarginBottom || ''} ${currentTestimonial.titleMarginLeft || ''}`}
+                                style={{
+                                    fontFamily: "Inter, sans-serif", // Font family
+                                    fontSize: currentTestimonial.titleFontSize || ".850rem", // Font size from card data or default
+                                    fontWeight: currentTestimonial.titleFontWeight || 350, // Font weight from card data or default
+                                    lineHeight: currentTestimonial.titleLineHeight || "1.7rem", // Line height from card data or default
+                                }}
+                            >
+                                {currentTestimonial.title}
+                            </p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            {/* Desktop view - existing layout */}
+            <div className={`hidden md:block transition-all duration-300 ease-in-out opacity-100 scale-100`}
+                style={{
+                    width: currentTestimonial.width, // Card width from current card data
+                    height: currentTestimonial.height, // Card height from current card data
+                    transform: "translate3d(0px, 0px, 0px) scale3d(1, 1, 1) rotateX(0deg) rotateY(0deg) rotateZ(0deg) skew(0deg)",
+                    transformStyle: "preserve-3d",
+                }}
+            >
+                {/* Main card container with rounded corners and flex layout */}
+                <div
+                    className="rounded-3xl flex items-center justify-center relative overflow-hidden transition-all duration-300"
+                    style={{
+                        backgroundColor: currentTestimonial.bgColor, // Background color from current card data
+                        width: "100%", // Full width
+                        height: "100%", // Full height
+                        transform: "translate3d(0px, 0px, 0px) scale3d(1, 1, 1) rotateX(0deg) rotateY(0deg) rotateZ(0deg) skew(0deg)",
+                        transformStyle: "preserve-3d",
+                    }}
+                >
+                    {/* Bottom left color overlay */}
+                    <div
+                        // Position absolutely at bottom left with width and height from current card data
+                        className={`absolute bottom-0 left-0 ${currentTestimonial.overlayWidth || 'w-1/2'} ${currentTestimonial.overlayHeight} z-30 flex items-center justify-center gap-4`}
+                        // Background color from current card data
+                        style={{ backgroundColor: currentTestimonial.overlayColor }}
+                    >
+                        {/* Metric value display */}
+                        <div
+                            className="text-black ml-5 font-inter flex-none"
+                            style={{
+                                color: "#000",
+                                fontFamily: "Inter, sans-serif",
+                                fontSize: "2.625rem",
+                                fontWeight: 700,
+                                lineHeight: "2.375rem"
+                            }}
+                        >
+                            {currentTestimonial.metric}
+                        </div>
+                        {/* Metric description */}
+                        <p
+                            className="-pl-223 italic"
+                            // Hidden from screen readers as this is decorative
+                            aria-hidden="true"
+                            style={{
+                                color: "#000", // Text color
+                                marginBottom: 0, // No bottom margin
+                                fontFamily: "Inter, sans-serif", // Font family
+                                fontSize: "1.1125rem", // Font size
+                                fontWeight: 400, // Font weight
+                                lineHeight: "1.3", // Line height
+                            }}
+                        >
+                            {currentTestimonial.metricDesc}
+                        </p>
+                    </div>
+
+                    {/* Image */}
+                    <div className={`absolute ${currentTestimonial.imageStyle} z-10`}>
+                        <img
+                            // Testimonial image source from current card data
+                            src={currentTestimonial.image || "/placeholder.svg"}
+                            // Alt text for accessibility
+                            alt="Testimonial"
+                            // Full width and height image with cover object fit
+                            className="w-full h-full object-cover "
+                            style={{ fontFamily: "Inter" }}
+                        />
+                    </div>
+
+                    {/* Logo */}
+                    <div className={`absolute ${currentTestimonial.logoPosition} w-auto z-40`}>
+                        <img
+                            // Company logo source from current card data
+                            src={currentTestimonial.logo || "/placeholder.svg"}
+                            // Alt text from current card data for accessibility
+                            alt={currentTestimonial.logoAlt}
+                            // Auto width with height from current card data
+                            className={`w-auto ${currentTestimonial.logoHeight}`}
+                            style={{ fontFamily: "Inter" }}
+                        />
+                    </div>
+
+                    {/* Content */}
+                    <div className={`absolute ${currentTestimonial.contentStyle} z-40 flex flex-col`}>
+                        {/* Testimonial quote */}
+                        <p
+                            className={`text-black mb-0 mr-12 ${currentTestimonial.quoteMarginTop || ''} ${currentTestimonial.quoteMarginBottom || ''} ${currentTestimonial.quoteMarginLeft || ''} whitespace-pre-line`}
+                            style={{
+                                fontFamily: "Inter, sans-serif", // Font family
+                                fontSize: currentTestimonial.quoteFontSize || "1.600rem", // Font size from card data or default
+                                fontWeight: currentTestimonial.quoteFontWeight || 800, // Font weight from card data or default
+                                lineHeight: currentTestimonial.quoteLineHeight || "2.4rem", // Line height from card data or default
+                            }}
+                        >
+                            {currentTestimonial.quote}
+                        </p>
+
+                        {/* Person's name */}
+                        <p
+                            className={`text-black ${currentTestimonial.nameMarginTop || ''} ${currentTestimonial.nameMarginBottom || ''} ${currentTestimonial.nameMarginLeft || ''}`}
+                            style={{
+                                fontFamily: "Inter, sans-serif", // Font family
+                                fontSize: currentTestimonial.nameFontSize || "1.400rem", // Font size from card data or default
+                                fontWeight: currentTestimonial.nameFontWeight || 650, // Font weight from card data or default
+                                lineHeight: currentTestimonial.nameLineHeight || "1.4rem", // Line height from card data or default
+                            }}
+                        >
+                            {currentTestimonial.name}
+                        </p>
+
+                        {/* Person's title */}
+                        <p
+                            className={`text-gray-600 ${currentTestimonial.titleMarginTop || ''} ${currentTestimonial.titleMarginBottom || ''} ${currentTestimonial.titleMarginLeft || ''}`}
+                            style={{
+                                fontFamily: "Inter, sans-serif", // Font family
+                                fontSize: currentTestimonial.titleFontSize || ".850rem", // Font size from card data or default
+                                fontWeight: currentTestimonial.titleFontWeight || 350, // Font weight from card data or default
+                                lineHeight: currentTestimonial.titleLineHeight || "1.7rem", // Line height from card data or default
+                            }}
+                        >
+                            {currentTestimonial.title}
+                        </p>
+
+                     
+
+                    </div>
+                </div>
+            </div>
+
+        </div>
+    )
+}
+
+// Export the component for use in other parts of the application
+export default PrebiultOptimizeTestomonisl
